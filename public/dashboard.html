@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Dashboard – CareConnect</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-care sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-text fs-4" href="/">CareConnect</a>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <a href="/homes.html" class="btn btn-sm btn-care-outline">Browse Homes</a>
+        <button id="logoutBtn" class="btn btn-sm btn-outline-danger">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4 my-md-5">
+    <div id="authNotice" class="d-none alert alert-warning"></div>
+
+    <div id="dashboardContent" class="d-none">
+      <!-- Welcome & Status Banner -->
+      <div class="section-card p-4 shadow-sm mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+          <div>
+            <h1 id="welcomeHeading" class="h3 fw-bold mb-1">Welcome, Volunteer</h1>
+            <p class="text-secondary small mb-0">Manage your profile, submit volunteering requests, and track activity history.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <span id="aadhaarBadge" class="badge px-3 py-2"></span>
+            <span id="approvalBadge" class="badge px-3 py-2"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <!-- Volunteer Profile -->
+        <div class="col-lg-4">
+          <div class="section-card p-4 shadow-sm h-100">
+            <h2 class="h5 fw-bold mb-3">Volunteer Profile</h2>
+            <div id="profileDetails" class="small"></div>
+          </div>
+        </div>
+
+        <!-- Apply for Volunteering -->
+        <div class="col-lg-8">
+          <div class="section-card p-4 shadow-sm h-100">
+            <h2 class="h5 fw-bold mb-2">Apply for Volunteering</h2>
+            <div id="eligibilityAlert" class="alert alert-info small"></div>
+
+            <form id="applyForm" class="row g-3">
+              <div class="col-md-6">
+                <label for="selectHome" class="form-label">Select Old-Age Home</label>
+                <select id="selectHome" class="form-select" required></select>
+              </div>
+              <div class="col-md-3">
+                <label for="prefDate" class="form-label">Preferred Date</label>
+                <input type="date" id="prefDate" class="form-control" required />
+              </div>
+              <div class="col-md-3">
+                <label for="prefTime" class="form-label">Preferred Time</label>
+                <input type="time" id="prefTime" class="form-control" required />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Choose Volunteering Activities (select one or more)</label>
+                <div id="activitiesCheckboxes" class="row g-2"></div>
+              </div>
+
+              <div class="col-12">
+                <label for="appNotes" class="form-label">Additional Notes (optional)</label>
+                <input type="text" id="appNotes" class="form-control" placeholder="Any helpful note for the visit..." />
+              </div>
+
+              <div class="col-12">
+                <button type="submit" id="submitAppBtn" class="btn btn-care-primary px-4">
+                  Submit Application
+                </button>
+              </div>
+              <div class="col-12">
+                <div id="applyAlert" class="d-none alert mb-0"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Applications & Application History -->
+      <div class="section-card p-4 shadow-sm mb-4">
+        <h2 class="h5 fw-bold mb-3">My Applications & History</h2>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle small mb-0">
+            <thead>
+              <tr>
+                <th>Old-Age Home</th>
+                <th>Activities</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="applicationsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Completed Activities -->
+      <div class="section-card p-4 shadow-sm">
+        <h2 class="h5 fw-bold mb-3">Completed Activities</h2>
+        <div id="completedList" class="small text-secondary">No completed activities yet.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-3 text-center small">
+    <div class="container">CareConnect • Volunteer Dashboard</div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const preselectedHomeId = params.get("homeId");
+
+    function statusBadgeClass(status) {
+      if (status === "Approved") return "bg-success";
+      if (status === "Rejected") return "bg-danger";
+      if (status === "Completed") return "bg-primary";
+      return "bg-warning text-dark";
+    }
+
+    async function loadDashboard() {
+      const res = await fetch("/api/volunteer/dashboard-data");
+      const data = await res.json();
+
+      if (res.status === 401 || res.status === 403) {
+        const notice = document.getElementById("authNotice");
+        notice.classList.remove("d-none");
+        notice.innerHTML = `${data.error || "Please log in first."} <a href="/login.html" class="alert-link">Go to Volunteer Login</a>`;
+        return;
+      }
+
+      document.getElementById("dashboardContent").classList.remove("d-none");
+
+      const p = data.profile;
+      document.getElementById("welcomeHeading").textContent = `Welcome, ${p.fullName}`;
+
+      const aBadge = document.getElementById("aadhaarBadge");
+      aBadge.className = `badge px-3 py-2 ${p.aadhaarVerified ? "bg-success" : "bg-secondary"}`;
+      aBadge.textContent = p.aadhaarVerified
+        ? `Simulated Aadhaar Verified (${p.verificationReferenceId || "SIM"})`
+        : "Simulated Aadhaar Not Verified";
+
+      const apBadge = document.getElementById("approvalBadge");
+      apBadge.className = `badge px-3 py-2 ${statusBadgeClass(p.approvalStatus)}`;
+      apBadge.textContent = `Account Status: ${p.approvalStatus}`;
+
+      document.getElementById("profileDetails").innerHTML = `
+        <p class="mb-1"><strong>Email:</strong> ${p.email}</p>
+        <p class="mb-1"><strong>Mobile:</strong> ${p.mobile}</p>
+        <p class="mb-1"><strong>Age / Gender:</strong> ${p.age} / ${p.gender}</p>
+        <p class="mb-1"><strong>City, State:</strong> ${p.city}, ${p.state}</p>
+        <p class="mb-1"><strong>Emergency Contact:</strong> ${p.emergencyContact}</p>
+        <p class="mb-0"><strong>Purpose:</strong> ${p.purpose}</p>
+      `;
+
+      const canApply = Boolean(p.aadhaarVerified) && p.approvalStatus === "Approved";
+      const eligBox = document.getElementById("eligibilityAlert");
+      const submitBtn = document.getElementById("submitAppBtn");
+
+      if (canApply) {
+        eligBox.className = "alert alert-success small";
+        eligBox.textContent = "Your simulated Aadhaar is verified and your account is Approved. You can submit volunteering applications.";
+        submitBtn.disabled = false;
+      } else {
+        eligBox.className = "alert alert-warning small";
+        eligBox.innerHTML = `
+          You can apply once your <strong>simulated Aadhaar is verified</strong> and an admin sets your account status to <strong>Approved</strong>.
+          ${!p.aadhaarVerified ? `<a href="/verify-aadhaar.html?email=${encodeURIComponent(p.email)}" class="alert-link ms-1">Verify Simulated Aadhaar</a>` : ""}
+        `;
+        submitBtn.disabled = true;
+      }
+
+      const homeSelect = document.getElementById("selectHome");
+      homeSelect.innerHTML = (data.homes || [])
+        .map(
+          (h) =>
+            `<option value="${h.id}" ${preselectedHomeId === h.id ? "selected" : ""}>${h.name} (${h.city})</option>`
+        )
+        .join("");
+
+      const actBox = document.getElementById("activitiesCheckboxes");
+      actBox.innerHTML = (data.activities || [])
+        .map(
+          (a) => `
+          <div class="col-md-6">
+            <div class="form-check">
+              <input class="form-check-input activity-cb" type="checkbox" value="${a.id}" id="cb-${a.id}" />
+              <label class="form-check-label small" for="cb-${a.id}">${a.title}</label>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      renderApplications(data.applications || []);
+      renderCompleted(data.completedActivities || []);
+    }
+
+    function renderApplications(apps) {
+      const tbody = document.getElementById("applicationsTableBody");
+      if (apps.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-secondary">No volunteering applications yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = apps
+        .map(
+          (app) => `
+          <tr>
+            <td><strong>${app.homeName}</strong><br /><span class="text-secondary">${app.homeCity || ""}</span></td>
+            <td>${(app.activities || []).join(", ")}</td>
+            <td>${app.preferredDate} at ${app.preferredTime}</td>
+            <td><span class="badge ${statusBadgeClass(app.status)}">${app.status}</span></td>
+            <td>
+              ${
+                app.status === "Pending"
+                  ? `<button class="btn btn-sm btn-outline-danger" onclick="cancelApplication('${app.id}')">Cancel</button>`
+                  : `<span class="text-secondary">—</span>`
+              }
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderCompleted(completed) {
+      const box = document.getElementById("completedList");
+      if (completed.length === 0) {
+        box.textContent = "No completed activities yet.";
+        return;
+      }
+      box.innerHTML = `
+        <ul class="list-group list-group-flush">
+          ${completed
+            .map(
+              (c) => `
+              <li class="list-group-item px-0">
+                <strong>${c.homeName}</strong> — ${(c.activities || []).join(", ")} (${c.preferredDate})
+              </li>
+            `
+            )
+            .join("")}
+        </ul>
+      `;
+    }
+
+    async function cancelApplication(id) {
+      const res = await fetch(`/api/volunteer/applications/${encodeURIComponent(id)}`, {
+        method: "DELETE"
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || "Could not cancel application.");
+        return;
+      }
+      loadDashboard();
+    }
+
+    document.getElementById("applyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById("applyAlert");
+      alertBox.className = "d-none alert mb-0";
+
+      const activityIds = [...document.querySelectorAll(".activity-cb:checked")].map((cb) => cb.value);
+      const payload = {
+        homeId: document.getElementById("selectHome").value,
+        activityIds,
+        preferredDate: document.getElementById("prefDate").value,
+        preferredTime: document.getElementById("prefTime").value,
+        notes: document.getElementById("appNotes").value
+      };
+
+      const res = await fetch("/api/volunteer/applications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        alertBox.className = "alert alert-danger mb-0";
+        alertBox.textContent = data.error || "Could not submit application.";
+        return;
+      }
+
+      alertBox.className = "alert alert-success mb-0";
+      alertBox.textContent = data.message;
+      e.target.reset();
+      loadDashboard();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await fetch("/api/volunteer/logout", { method: "POST" });
+      window.location.href = "/login.html";
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>

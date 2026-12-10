@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – CareConnect</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-care sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-text fs-4" href="/">CareConnect Admin</a>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <a href="/homes.html" class="btn btn-sm btn-care-outline">Public Directory</a>
+        <button id="adminLogoutBtn" class="btn btn-sm btn-outline-danger">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4 my-md-5">
+    <div id="adminAuthNotice" class="d-none alert alert-warning"></div>
+
+    <div id="adminContent" class="d-none">
+      <!-- Summary Metrics -->
+      <div class="row g-3 mb-4" id="statsGrid"></div>
+
+      <!-- Navigation Tabs -->
+      <ul class="nav nav-pills mb-4 gap-2" id="adminTabs" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabVolunteers" type="button">
+            Volunteers
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabHomes" type="button">
+            Old-Age Homes
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabApplications" type="button">
+            Applications
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabActivities" type="button">
+            Activities
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabMessages" type="button">
+            Contact Messages
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- TAB A: Volunteer Management -->
+        <div class="tab-pane fade show active" id="tabVolunteers">
+          <div class="section-card p-4 shadow-sm">
+            <h2 class="h5 fw-bold mb-3">Volunteer Management</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle small mb-0">
+                <thead>
+                  <tr>
+                    <th>Volunteer</th>
+                    <th>City / State</th>
+                    <th>Simulated Verification</th>
+                    <th>Approval</th>
+                    <th>Account</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="volunteersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: Old-Age Home Management -->
+        <div class="tab-pane fade" id="tabHomes">
+          <div class="section-card p-4 shadow-sm mb-4">
+            <h2 class="h5 fw-bold mb-3" id="homeFormTitle">Add New Old-Age Home</h2>
+            <form id="homeForm" class="row g-3" enctype="multipart/form-data">
+              <input type="hidden" id="editHomeId" />
+              <div class="col-md-6">
+                <label class="form-label">Old-Age Home Name</label>
+                <input type="text" class="form-control" id="homeName" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Upload Photograph (optional)</label>
+                <input type="file" class="form-control" id="homePhoto" accept="image/*" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Complete Address</label>
+                <input type="text" class="form-control" id="homeAddress" required />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">City</label>
+                <input type="text" class="form-control" id="homeCity" required />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label">State</label>
+                <input type="text" class="form-control" id="homeState" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Contact Number</label>
+                <input type="text" class="form-control" id="homeContact" required />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="homeEmail" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Number of Residents</label>
+                <input type="number" class="form-control" id="homeResidents" min="0" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Facilities (comma-separated)</label>
+                <input type="text" class="form-control" id="homeFacilities" placeholder="Library, Garden, Medical Room" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Website (optional)</label>
+                <input type="url" class="form-control" id="homeWebsite" placeholder="https://..." />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" id="homeDescription" rows="2"></textarea>
+              </div>
+              <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-care-primary px-4" id="saveHomeBtn">Save Old-Age Home</button>
+                <button type="button" class="btn btn-outline-secondary d-none" id="cancelEditHomeBtn">Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="section-card p-4 shadow-sm">
+            <h2 class="h5 fw-bold mb-3">Registered Old-Age Homes</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle small mb-0">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>City, State</th>
+                    <th>Contact</th>
+                    <th>Residents</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminHomesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB C: Application Management -->
+        <div class="tab-pane fade" id="tabApplications">
+          <div class="section-card p-4 shadow-sm">
+            <h2 class="h5 fw-bold mb-3">Volunteer Applications</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle small mb-0">
+                <thead>
+                  <tr>
+                    <th>Volunteer</th>
+                    <th>Old-Age Home</th>
+                    <th>Activities</th>
+                    <th>Schedule</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminAppsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB D: Activity Management -->
+        <div class="tab-pane fade" id="tabActivities">
+          <div class="section-card p-4 shadow-sm mb-4">
+            <h2 class="h5 fw-bold mb-3">Add Volunteer Activity</h2>
+            <form id="activityForm" class="row g-3">
+              <div class="col-md-5">
+                <input type="text" class="form-control" id="actTitle" placeholder="Activity title" required />
+              </div>
+              <div class="col-md-5">
+                <input type="text" class="form-control" id="actDesc" placeholder="Short description" />
+              </div>
+              <div class="col-md-2">
+                <button type="submit" class="btn btn-care-primary w-100">Add</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="section-card p-4 shadow-sm">
+            <h2 class="h5 fw-bold mb-3">Manage Activities</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle small mb-0">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminActivitiesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB E: Contact Management -->
+        <div class="tab-pane fade" id="tabMessages">
+          <div class="section-card p-4 shadow-sm">
+            <h2 class="h5 fw-bold mb-3">Contact Us Messages</h2>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle small mb-0">
+                <thead>
+                  <tr>
+                    <th>Sender</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Received</th>
+                  </tr>
+                </thead>
+                <tbody id="adminMessagesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-3 text-center small">
+    <div class="container">CareConnect • Administrator Dashboard</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let cachedHomes = [];
+
+    async function loadAdminOverview() {
+      const res = await fetch("/api/admin/overview");
+      const data = await res.json();
+
+      if (res.status === 401 || res.status === 403) {
+        const notice = document.getElementById("adminAuthNotice");
+        notice.classList.remove("d-none");
+        notice.innerHTML = `${data.error || "Admin login required."} <a href="/admin-login.html" class="alert-link">Go to Admin Login</a>`;
+        return;
+      }
+
+      document.getElementById("adminContent").classList.remove("d-none");
+      cachedHomes = data.homes || [];
+
+      const s = data.stats;
+      const cards = [
+        { label: "Total Registered Volunteers", val: s.totalVolunteers },
+        { label: "Simulated Verified Volunteers", val: s.verifiedVolunteers },
+        { label: "Pending Volunteer Approvals", val: s.pendingVolunteers },
+        { label: "Approved Volunteers", val: s.approvedVolunteers },
+        { label: "Total Old-Age Homes", val: s.totalHomes },
+        { label: "Total Applications", val: s.totalApplications },
+        { label: "Pending Applications", val: s.pendingApplications },
+        { label: "Completed Activities", val: s.completedActivities }
+      ];
+
+      document.getElementById("statsGrid").innerHTML = cards
+        .map(
+          (c) => `
+          <div class="col-6 col-md-3">
+            <div class="section-card p-3 shadow-2xs h-100">
+              <div class="small text-secondary">${c.label}</div>
+              <div class="h4 fw-bold mb-0 mt-1" style="color: var(--soft-green);">${c.val}</div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      renderVolunteers(data.volunteers || []);
+      renderHomes(cachedHomes);
+      renderApplications(data.applications || []);
+      renderActivities(data.activities || []);
+      renderMessages(data.messages || []);
+    }
+
+    function renderVolunteers(vols) {
+      const tbody = document.getElementById("volunteersTable");
+      if (!vols.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-secondary">No registered volunteers yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = vols
+        .map(
+          (v) => `
+          <tr>
+            <td>
+              <strong>${v.fullName}</strong> (${v.age}, ${v.gender})<br />
+              <span class="text-secondary">${v.email} • ${v.mobile}</span><br />
+              <span class="text-secondary">Purpose: ${v.purpose}</span>
+            </td>
+            <td>${v.city}, ${v.state}</td>
+            <td>
+              ${
+                v.aadhaarVerified
+                  ? `<span class="badge bg-success">Verified</span><br /><small class="text-secondary">${v.verificationReferenceId || ""}</small>`
+                  : `<span class="badge bg-secondary">Not Verified</span>`
+              }
+            </td>
+            <td><span class="badge ${v.approvalStatus === "Approved" ? "bg-success" : v.approvalStatus === "Rejected" ? "bg-danger" : "bg-warning text-dark"}">${v.approvalStatus}</span></td>
+            <td><span class="badge ${v.accountStatus === "Suspended" ? "bg-danger" : "bg-light text-dark border"}">${v.accountStatus || "Active"}</span></td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <button class="btn btn-sm btn-success" onclick="updateVolunteer('${v.id}', 'Approved', 'Active')">Approve</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="updateVolunteer('${v.id}', 'Rejected', 'Active')">Reject</button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="updateVolunteer('${v.id}', null, '${v.accountStatus === "Suspended" ? "Active" : "Suspended"}')">
+                  ${v.accountStatus === "Suspended" ? "Activate" : "Suspend"}
+                </button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    async function updateVolunteer(id, approvalStatus, accountStatus) {
+      const res = await fetch(`/api/admin/volunteers/${encodeURIComponent(id)}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ approvalStatus, accountStatus })
+      });
+      if (res.ok) loadAdminOverview();
+    }
+
+    function renderHomes(homes) {
+      const tbody = document.getElementById("adminHomesTable");
+      if (!homes.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-secondary">No old-age homes found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = homes
+        .map(
+          (h) => `
+          <tr>
+            <td><strong>${h.name}</strong></td>
+            <td>${h.city}, ${h.state}</td>
+            <td>${h.contact}<br /><span class="text-secondary">${h.email || ""}</span></td>
+            <td>${h.residentsCount ?? 0}</td>
+            <td>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-care-outline" onclick="startEditHome('${h.id}')">Edit</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteHome('${h.id}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function startEditHome(id) {
+      const h = cachedHomes.find((item) => item.id === id);
+      if (!h) return;
+      document.getElementById("editHomeId").value = h.id;
+      document.getElementById("homeFormTitle").textContent = "Edit Old-Age Home";
+      document.getElementById("saveHomeBtn").textContent = "Update Old-Age Home";
+      document.getElementById("cancelEditHomeBtn").classList.remove("d-none");
+
+      document.getElementById("homeName").value = h.name || "";
+      document.getElementById("homeAddress").value = h.address || "";
+      document.getElementById("homeCity").value = h.city || "";
+      document.getElementById("homeState").value = h.state || "";
+      document.getElementById("homeContact").value = h.contact || "";
+      document.getElementById("homeEmail").value = h.email || "";
+      document.getElementById("homeResidents").value = h.residentsCount ?? 0;
+      document.getElementById("homeFacilities").value = (h.facilities || []).join(", ");
+      document.getElementById("homeWebsite").value = h.website || "";
+      document.getElementById("homeDescription").value = h.description || "";
+    }
+
+    function resetHomeForm() {
+      document.getElementById("homeForm").reset();
+      document.getElementById("editHomeId").value = "";
+      document.getElementById("homeFormTitle").textContent = "Add New Old-Age Home";
+      document.getElementById("saveHomeBtn").textContent = "Save Old-Age Home";
+      document.getElementById("cancelEditHomeBtn").classList.add("d-none");
+    }
+
+    document.getElementById("cancelEditHomeBtn").addEventListener("click", resetHomeForm);
+
+    document.getElementById("homeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editHomeId").value;
+      const formData = new FormData();
+      formData.append("name", document.getElementById("homeName").value);
+      formData.append("address", document.getElementById("homeAddress").value);
+      formData.append("city", document.getElementById("homeCity").value);
+      formData.append("state", document.getElementById("homeState").value);
+      formData.append("contact", document.getElementById("homeContact").value);
+      formData.append("email", document.getElementById("homeEmail").value);
+      formData.append("residentsCount", document.getElementById("homeResidents").value);
+      formData.append("facilities", document.getElementById("homeFacilities").value);
+      formData.append("website", document.getElementById("homeWebsite").value);
+      formData.append("description", document.getElementById("homeDescription").value);
+
+      const fileInput = document.getElementById("homePhoto");
+      if (fileInput.files && fileInput.files[0]) {
+        formData.append("photo", fileInput.files[0]);
+      }
+
+      const url = editId ? `/api/admin/homes/${encodeURIComponent(editId)}` : "/api/admin/homes";
+      const method = editId ? "PUT" : "POST";
+
+      const res = await fetch(url, { method, body: formData });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || "Could not save old-age home.");
+        return;
+      }
+      resetHomeForm();
+      loadAdminOverview();
+    });
+
+    async function deleteHome(id) {
+      if (!confirm("Delete this old-age home?")) return;
+      const res = await fetch(`/api/admin/homes/${encodeURIComponent(id)}`, { method: "DELETE" });
+      if (res.ok) loadAdminOverview();
+    }
+
+    function renderApplications(apps) {
+      const tbody = document.getElementById("adminAppsTable");
+      if (!apps.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-secondary">No applications submitted yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = apps
+        .map(
+          (a) => `
+          <tr>
+            <td><strong>${a.volunteerName}</strong><br /><span class="text-secondary">${a.volunteerEmail} • ${a.volunteerMobile || ""}</span></td>
+            <td>${a.homeName}</td>
+            <td>${(a.activities || []).join(", ")}</td>
+            <td>${a.preferredDate} at ${a.preferredTime}</td>
+            <td><span class="badge ${a.status === "Approved" ? "bg-success" : a.status === "Rejected" ? "bg-danger" : a.status === "Completed" ? "bg-primary" : "bg-warning text-dark"}">${a.status}</span></td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <button class="btn btn-sm btn-success" onclick="updateAppStatus('${a.id}', 'Approved')">Approve</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="updateAppStatus('${a.id}', 'Rejected')">Reject</button>
+                <button class="btn btn-sm btn-primary" onclick="updateAppStatus('${a.id}', 'Completed')">Complete</button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    async function updateAppStatus(id, status) {
+      const res = await fetch(`/api/admin/applications/${encodeURIComponent(id)}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status })
+      });           
+      if (res.ok) loadAdminOverview();
+    }
+
+    function renderHomes(homes) {
+      const tbody = document.getElementById("adminHomesTable");
+      if (!homes.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-secondary">No old-age homes found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = homes
+        .map(
+          (h) => `
+          <tr>
+            <td><strong>${h.name}</strong></td>
+            <td>${h.city}, ${h.state}</td>
+            <td>${h.contact}<br /><span class="text-secondary">${h.email || ""}</span></td>
+            <td>${h.residentsCount ?? 0}</td>
+            <td>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-care-outline" onclick="startEditHome('${h.id}')">Edit</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteHome('${h.id}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function startEditHome(id) {
+      const h = cachedHomes.find((item) => item.id === id);
+      if (!h) return;
+      document.getElementById("editHomeId").value = h.id;
+      document.getElementById("homeFormTitle").textContent = "Edit Old-Age Home";
+      document.getElementById("saveHomeBtn").textContent = "Update Old-Age Home";
+      document.getElementById("cancelEditHomeBtn").classList.remove("d-none");
+
+      document.getElementById("homeName").value = h.name || "";
+      document.getElementById("homeAddress").value = h.address || "";
+      document.getElementById("homeCity").value = h.city || "";
+      document.getElementById("homeState").value = h.state || "";
+      document.getElementById("homeContact").value = h.contact || "";
+      document.getElementById("homeEmail").value = h.email || "";
+      document.getElementById("homeResidents").value = h.residentsCount ?? 0;
+      document.getElementById("homeFacilities").value = (h.facilities || []).join(", ");
+      document.getElementById("homeWebsite").value = h.website || "";
+      document.getElementById("homeDescription").value = h.description || "";
+    }
+
+    function resetHomeForm() {
+      document.getElementById("homeForm").reset();
+      document.getElementById("editHomeId").value = "";
+      document.getElementById("homeFormTitle").textContent = "Add New Old-Age Home";
+      document.getElementById("saveHomeBtn").textContent = "Save Old-Age Home";
+      document.getElementById("cancelEditHomeBtn").classList.add("d-none");
+    }
+
+    document.getElementById("cancelEditHomeBtn").addEventListener("click", resetHomeForm);
+
+    document.getElementById("homeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editHomeId").value;
+      const formData = new FormData();
+      formData.append("name", document.getElementById("homeName").value);
+      formData.append("address", document.getElementById("homeAddress").value);
+      formData.append("city", document.getElementById("homeCity").value);
+      formData.append("state", document.getElementById("homeState").value);
+      formData.append("contact", document.getElementById("homeContact").value);
+      formData.append("email", document.getElementById("homeEmail").value);
+      formData.append("residentsCount", document.getElementById("homeResidents").value);
+      formData.append("facilities", document.getElementById("homeFacilities").value);
+      formData.append("website", document.getElementById("homeWebsite").value);
+      formData.append("description", document.getElementById("homeDescription").value);
+
+      const fileInput = document.getElementById("homePhoto");
+      if (fileInput.files && fileInput.files[0]) {
+        formData.append("photo", fileInput.files[0]);
+      }
+
+      const url = editId ? `/api/admin/homes/${encodeURIComponent(editId)}` : "/api/admin/homes";
+      const method = editId ? "PUT" : "POST";
+
+      const res = await fetch(url, { method, body: formData });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || "Could not save old-age home.");
+        return;
+      }
+      resetHomeForm();
+      loadAdminOverview();
+    });
+
+    async function deleteHome(id) {
+      if (!confirm("Delete this old-age home?")) return;
+      const res = await fetch(`/api/admin/homes/${encodeURIComponent(id)}`, { method: "DELETE" });
+      if (res.ok) loadAdminOverview();
+    }
+
+    function renderApplications(apps) {
+      const tbody = document.getElementById("adminAppsTable");
+      if (!apps.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-secondary">No applications submitted yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = apps
+        .map(
+          (a) => `
+          <tr>
+            <td><strong>${a.volunteerName}</strong><br /><span class="text-secondary">${a.volunteerEmail} • ${a.volunteerMobile || ""}</span></td>
+            <td>${a.homeName}</td>
+            <td>${(a.activities || []).join(", ")}</td>
+            <td>${a.preferredDate} at ${a.preferredTime}</td>
+            <td><span class="badge ${a.status === "Approved" ? "bg-success" : a.status === "Rejected" ? "bg-danger" : a.status === "Completed" ? "bg-primary" : "bg-warning text-dark"}">${a.status}</span></td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <button class="btn btn-sm btn-success" onclick="updateAppStatus('${a.id}', 'Approved')">Approve</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="updateAppStatus('${a.id}', 'Rejected')">Reject</button>
+                <button class="btn btn-sm btn-primary" onclick="updateAppStatus('${a.id}', 'Completed')">Complete</button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    async function updateAppStatus(id, status) {
+      const res = await fetch(`/api/admin/applications/${encodeURIComponent(id)}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status })
+      });
+      if (res.ok) loadAdminOverview();
+    }
+
+    function renderActivities(acts) {
+      const tbody = document.getElementById("adminActivitiesTable");
+      if (!acts.length) {
+        tbody.innerHTML = '<tr><td colspan="3" class="text-secondary">No activities listed.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = acts
+        .map(
+          (act) => `
+          <tr>
+            <td><strong>${act.title}</strong></td>
+            <td>${act.description || ""}</td>
+            <td>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-care-outline" onclick="editActivity('${act.id}', '${act.title.replace(/'/g, "\\'")}', '${(act.description || "").replace(/'/g, "\\'")}')">Edit</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="deleteActivity('${act.id}')">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    document.getElementById("activityForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("actTitle").value;
+      const description = document.getElementById("actDesc").value;
+      const res = await fetch("/api/admin/activities", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, description })
+      });
+      if (res.ok) {
+        e.target.reset();
+        loadAdminOverview();
+      }
+    });
+
+    async function editActivity(id, oldTitle, oldDesc) {
+      const title = prompt("Update activity title:", oldTitle);
+      if (title === null) return;
+      const description = prompt("Update activity description:", oldDesc);
+      if (description === null) return;
+      const res = await fetch(`/api/admin/activities/${encodeURIComponent(id)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, description })
+      });
+      if (res.ok) loadAdminOverview();
+    }
+
+    async function deleteActivity(id) {
+      if (!confirm("Delete this activity?")) return;
+      const res = await fetch(`/api/admin/activities/${encodeURIComponent(id)}`, { method: "DELETE" });
+      if (res.ok) loadAdminOverview();
+    }
+
+    function renderMessages(msgs) {
+      const tbody = document.getElementById("adminMessagesTable");
+      if (!msgs.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-secondary">No messages received yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = msgs
+        .map(
+          (m) => `
+          <tr>
+            <td><strong>${m.name}</strong><br /><span class="text-secondary">${m.email}</span></td>
+            <td>${m.subject}</td>
+            <td>${m.message}</td>
+            <td>${new Date(m.createdAt).toLocaleString()}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+      await fetch("/api/admin/logout", { method: "POST" });
+      window.location.href = "/admin-login.html";
+    });
+
+    loadAdminOverview();
+  </script>
+</body>
+</html>

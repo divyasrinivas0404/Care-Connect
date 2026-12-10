@@ -1,0 +1,42 @@
+[
+  {
+    "id": "act-1",
+    "title": "Spending time with elderly people",
+    "description": "Friendly conversation, companionship, and listening to life stories."
+  },
+  {
+    "id": "act-2",
+    "title": "Reading books and newspapers",
+    "description": "Reading daily newspapers, storybooks, and magazines aloud."
+  },
+  {
+    "id": "act-3",
+    "title": "Organizing entertainment activities",
+    "description": "Music sessions, light indoor games, and group storytelling."
+  },
+  {
+    "id": "act-4",
+    "title": "Teaching basic skills",
+    "description": "Helping seniors with smartphone basics, video calls, or simple crafts."
+  },
+  {
+    "id": "act-5",
+    "title": "Helping with daily activities",
+    "description": "Assisting with gentle walks, dining setup, or organizing personal items."
+  },
+  {
+    "id": "act-6",
+    "title": "Celebrating birthdays and festivals",
+    "description": "Hosting warm festival gatherings and senior birthday celebrations."
+  },
+  {
+    "id": "act-7",
+    "title": "Health awareness programmes",
+    "description": "Sharing easy-to-follow wellness, hydration, and routine reminders."
+  },
+  {
+    "id": "act-8",
+    "title": "General assistance",
+    "description": "Supporting staff and residents with day-to-day event coordination."
+  }
+]

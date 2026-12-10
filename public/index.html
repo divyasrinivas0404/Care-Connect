@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareConnect – Old-Age Home Volunteer Coordination Portal</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-care sticky-top shadow-2xs">
+    <div class="container">
+      <a class="navbar-brand brand-text fs-4" href="/">CareConnect</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+          <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="/homes.html">Old-Age Homes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#activities">Volunteer Activities</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="/login.html">Login</a></li>
+          <li class="nav-item"><a class="btn btn-sm btn-care-primary px-3" href="/register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4 my-md-5">
+    <!-- Hero / Welcome Section -->
+    <section class="hero-card p-4 p-md-5 shadow-sm mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge badge-soft-green rounded-pill px-3 py-2 mb-3">
+            Community Care • College Project
+          </span>
+          <h1 class="display-5 fw-bold mb-3">Welcome to CareConnect</h1>
+          <p class="lead text-secondary mb-3">
+            An Old-Age Home Volunteer Coordination Portal designed to connect caring volunteers
+            with local senior care homes for meaningful visits, companionship, and community support.
+          </p>
+          <p class="text-secondary mb-4">
+            <strong>Purpose of the Project:</strong> Many elderly residents in care homes value regular
+            conversation, cultural celebrations, reading, and everyday help. CareConnect streamlines
+            volunteer registration, simulated identity verification, admin approval, and visit scheduling.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="/register.html" class="btn btn-care-primary btn-lg px-4">Join as a Volunteer</a>
+            <a href="/homes.html" class="btn btn-care-outline btn-lg px-4">Explore Old-Age Homes</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="p-4 rounded-4" style="background-color: var(--soft-green-light);">
+            <h5 class="fw-bold mb-2" style="color: var(--soft-green);">Why Helping Seniors Matters</h5>
+            <p class="small mb-2 text-dark">
+              Loneliness can deeply affect senior well-being. Even a short, thoughtful visit brings joy,
+              dignity, and a sense of belonging.
+            </p>
+            <p class="small mb-0 text-secondary">
+              Volunteers also gain empathy, leadership, and meaningful community experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How the Portal Works -->
+    <section class="section-card p-4 p-md-5 shadow-sm mb-5">
+      <h2 class="h3 fw-bold mb-4">How CareConnect Works</h2>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="p-3 border rounded-3 h-100">
+            <span class="badge badge-soft-green mb-2">Step 1</span>
+            <h6 class="fw-bold">Register & Verify</h6>
+            <p class="small text-secondary mb-0">
+              Create a volunteer account and complete simulated Aadhaar OTP verification.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="p-3 border rounded-3 h-100">
+            <span class="badge badge-soft-green mb-2">Step 2</span>
+            <h6 class="fw-bold">Admin Approval</h6>
+            <p class="small text-secondary mb-0">
+              An administrator reviews and approves verified volunteer profiles for safety.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="p-3 border rounded-3 h-100">
+            <span class="badge badge-soft-green mb-2">Step 3</span>
+            <h6 class="fw-bold">Pick Home & Activity</h6>
+            <p class="small text-secondary mb-0">
+              Browse old-age homes, choose activities, and select your preferred date and time.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="p-3 border rounded-3 h-100">
+            <span class="badge badge-soft-green mb-2">Step 4</span>
+            <h6 class="fw-bold">Volunteer & Track</h6>
+            <p class="small text-secondary mb-0">
+              Attend approved visits and track application status and completed activities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Old-Age Homes -->
+    <section id="homes" class="mb-5">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+          <h2 class="h3 fw-bold mb-1">Featured Old-Age Homes</h2>
+          <p class="text-secondary small mb-0">
+            Sample records below are fictional placeholder data created for demonstration purposes.
+          </p>
+        </div>
+        <a href="/homes.html" class="btn btn-sm btn-care-outline">View All Homes</a>
+      </div>
+      <div id="featuredHomesContainer" class="row g-4">
+        <div class="col-12 text-secondary small">Loading featured old-age homes...</div>
+      </div>
+    </section>
+
+    <!-- Available Volunteer Activities -->
+    <section id="activities" class="section-card p-4 p-md-5 shadow-sm mb-5">
+      <h2 class="h3 fw-bold mb-2">Available Volunteer Activities</h2>
+      <p class="text-secondary small mb-4">
+        Approved volunteers can select one or more activities when submitting a visit application.
+      </p>
+      <div id="activitiesContainer" class="row g-3">
+        <div class="col-12 text-secondary small">Loading activities...</div>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="section-card p-4 p-md-5 shadow-sm mb-5">
+      <h2 class="h3 fw-bold mb-3">About Us</h2>
+      <p class="text-secondary mb-2">
+        <strong>CareConnect</strong> is a community-focused web portal built to bridge the gap
+        between willing volunteers and old-age homes. Our objective is to make volunteering organized,
+        transparent, and welcoming for both senior residents and students/community members.
+      </p>
+      <p class="text-secondary mb-0">
+        By combining structured volunteer onboarding, activity selection, and administrative
+        coordination, CareConnect helps care homes host regular, uplifting visits.
+      </p>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="contact" class="section-card p-4 p-md-5 shadow-sm">
+      <h2 class="h3 fw-bold mb-2">Contact Us</h2>
+      <p class="text-secondary small mb-4">
+        Have questions about volunteering or partnering with an old-age home? Send us a message.
+      </p>
+      <form id="contactForm" class="row g-3">
+        <div class="col-md-6">
+          <label for="contactName" class="form-label">Name</label>
+          <input type="text" class="form-control" id="contactName" required />
+        </div>
+        <div class="col-md-6">
+          <label for="contactEmail" class="form-label">Email</label>
+          <input type="email" class="form-control" id="contactEmail" required />
+        </div>
+        <div class="col-12">
+          <label for="contactSubject" class="form-label">Subject</label>
+          <input type="text" class="form-control" id="contactSubject" required />
+        </div>
+        <div class="col-12">
+          <label for="contactMessage" class="form-label">Message</label>
+          <textarea class="form-control" id="contactMessage" rows="4" required></textarea>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-care-primary px-4">Send Message</button>
+        </div>
+        <div class="col-12">
+          <div id="contactAlert" class="d-none alert mb-0"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="py-4 text-center small">
+    <div class="container">
+      <strong>CareConnect</strong> – Old-Age Home Volunteer Coordination Portal •
+      <a href="/admin-login.html" class="text-decoration-none" style="color: var(--soft-green);">Admin Login</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    async function loadHomePageData() {
+      try {
+        const [homesRes, actRes] = await Promise.all([
+          fetch("/api/public/homes"),
+          fetch("/api/public/activities")
+        ]);
+        const homesData = await homesRes.json();
+        const actData = await actRes.json();
+
+        const homesBox = document.getElementById("featuredHomesContainer");
+        const topHomes = (homesData.homes || []).slice(0, 3);
+        if (topHomes.length === 0) {
+          homesBox.innerHTML = '<div class="col-12 text-secondary">No old-age homes available yet.</div>';
+        } else {
+          homesBox.innerHTML = topHomes
+            .map(
+              (home) => `
+              <div class="col-md-4">
+                <div class="card section-card h-100 shadow-2xs">
+                  <img src="${home.image || "/images/sample-home-1.svg"}" class="card-img-top home-card-img" alt="${home.name}" />
+                  <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                      <h5 class="card-title fw-bold mb-0">${home.name}</h5>
+                      ${home.isSample ? '<span class="badge badge-soft-green">Sample</span>' : ""}
+                    </div>
+                    <p class="small text-secondary mb-2">${home.city}, ${home.state}</p>
+                    <p class="small text-secondary flex-grow-1">${home.description || ""}</p>
+                    <a href="/home-details.html?id=${encodeURIComponent(home.id)}" class="btn btn-sm btn-care-outline mt-2">
+                      View Details
+                    </a>
+                  </div>
+                </div>
+              </div>
+            `
+            )
+            .join("");
+        }
+
+        const actBox = document.getElementById("activitiesContainer");
+        const activities = actData.activities || [];
+        if (activities.length === 0) {
+          actBox.innerHTML = '<div class="col-12 text-secondary">No activities listed yet.</div>';
+        } else {
+          actBox.innerHTML = activities
+            .map(
+              (act) => `
+              <div class="col-md-6 col-lg-3">
+                <div class="p-3 border rounded-3 h-100" style="background-color: var(--cream-bg);">
+                  <div class="fw-semibold small mb-1" style="color: var(--soft-green);">${act.title}</div>
+                  <div class="small text-secondary">${act.description || ""}</div>
+                </div>
+              </div>
+            `
+            )
+            .join("");
+        }
+      } catch (err) {
+        console.error("Failed to load home data:", err);
+      }
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById("contactAlert");
+      alertBox.className = "d-none alert mb-0";
+
+      const payload = {
+        name: document.getElementById("contactName").value,
+        email: document.getElementById("contactEmail").value,
+        subject: document.getElementById("contactSubject").value,
+        message: document.getElementById("contactMessage").value
+      };
+
+      try {
+        const res = await fetch("/api/public/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alertBox.className = "alert alert-danger mb-0";
+          alertBox.textContent = data.error || "Could not send message.";
+          return;
+        }
+        alertBox.className = "alert alert-success mb-0";
+        alertBox.textContent = data.message;
+        e.target.reset();
+      } catch (err) {
+        alertBox.className = "alert alert-danger mb-0";
+        alertBox.textContent = "Network error while sending message.";
+      }
+    });
+
+    loadHomePageData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "admin-1",
+    "username": "admin",
+    "name": "CareConnect Coordinator",
+    "passwordHash": "$2a$10$5NXt5xx9oc2p465B6frngeL6iHnVChyGqzmVs5LOfuEIj9WFMni1W",
+    "role": "admin",
+    "createdAt": "2026-11-23T16:34:48.501Z"
+  }
+]

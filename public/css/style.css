@@ -1,0 +1,78 @@
+:root {
+  --cream-bg: #faf7f0;
+  --soft-green: #2e6f40;
+  --soft-green-light: #e8f3eb;
+  --soft-green-hover: #235731;
+  --white-card: #ffffff;
+  --text-dark: #1f2d24;
+  --text-muted: #5a6b60;
+  --border-soft: #dce7df;
+}
+
+body {
+  background-color: var(--cream-bg);
+  color: var(--text-dark);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar-care {
+  background-color: var(--white-card);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.brand-text {
+  color: var(--soft-green);
+  font-weight: 700;
+}
+
+.btn-care-primary {
+  background-color: var(--soft-green);
+  border-color: var(--soft-green);
+  color: #ffffff;
+}
+
+.btn-care-primary:hover {
+  background-color: var(--soft-green-hover);
+  border-color: var(--soft-green-hover);
+  color: #ffffff;
+}
+
+.btn-care-outline {
+  border-color: var(--soft-green);
+  color: var(--soft-green);
+}
+
+.btn-care-outline:hover {
+  background-color: var(--soft-green);
+  color: #ffffff;
+}
+
+.section-card,
+.hero-card {
+  background-color: var(--white-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+}
+
+.home-card-img {
+  height: 190px;
+  object-fit: cover;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.badge-soft-green {
+  background-color: var(--soft-green-light);
+  color: var(--soft-green);
+  font-weight: 600;
+}
+
+footer {
+  margin-top: auto;
+  background-color: var(--white-card);
+  border-top: 1px solid var(--border-soft);
+  color: var(--text-muted);
+}

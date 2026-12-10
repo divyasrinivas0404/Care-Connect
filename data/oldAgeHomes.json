@@ -1,0 +1,79 @@
+[
+  {
+    "id": "home-101",
+    "isSample": true,
+    "name": "Shanti Niketan Senior Care (Sample)",
+    "image": "/images/sample-home-1.svg",
+    "address": "14 Green Park Lane, Sector 5",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "contact": "+91-98200-11001",
+    "email": "contact@shantiniketan-sample.org",
+    "residentsCount": 42,
+    "facilities": [
+      "24x7 Nursing Care",
+      "Garden Courtyard",
+      "Library Room",
+      "Physiotherapy"
+    ],
+    "description": "Fictional sample old-age home created for college project demonstration.",
+    "website": "https://example.org/shanti-niketan-sample"
+  },
+  {
+    "id": "home-102",
+    "isSample": true,
+    "name": "Anand Vatika Elder Home (Sample)",
+    "image": "/images/sample-home-2.svg",
+    "address": "88 Blossom Road, Indiranagar",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "contact": "+91-98200-11002",
+    "email": "info@anandvatika-sample.org",
+    "residentsCount": 30,
+    "facilities": [
+      "Dining Hall",
+      "Yoga & Meditation Space",
+      "Medical Checkup Room"
+    ],
+    "description": "Fictional sample old-age home created for college project demonstration.",
+    "website": ""
+  },
+  {
+    "id": "home-103",
+    "isSample": true,
+    "name": "Vatsalya Golden Nest (Sample)",
+    "image": "/images/sample-home-3.svg",
+    "address": "29 Lotus Avenue, Civil Lines",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "contact": "+91-98200-11003",
+    "email": "hello@vatsalya-sample.org",
+    "residentsCount": 55,
+    "facilities": [
+      "Wheelchair Access",
+      "Recreation Hall",
+      "Nutritious Kitchen"
+    ],
+    "description": "Fictional sample old-age home created for college project demonstration.",
+    "website": "https://example.org/vatsalya-sample"
+  },
+  {
+    "id": "home-1795800193025",
+    "isSample": false,
+    "name": "Lavalavike Old age home",
+    "image": "/images/home-1795800193018.jpeg",
+    "address": "673, Giri Nilaya, 6th Main, 2nd Cross Rd, near Manasa Hospital, Hoshalli Extension, Stage 1, Vijayanagar, Bengaluru, Karnataka 560040",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "contact": "9567889044",
+    "email": "lavalavike@gmail.com",
+    "residentsCount": 55,
+    "facilities": [
+      "library",
+      "music",
+      "play"
+    ],
+    "description": "",
+    "website": ""
+  }
+]

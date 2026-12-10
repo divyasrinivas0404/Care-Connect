@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Old-Age Home Directory – CareConnect</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-care sticky-top">
+    <div class="container">
+      <a class="navbar-brand brand-text fs-4" href="/">CareConnect</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navHomes">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navHomes">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/homes.html">Old-Age Homes</a></li>
+          <li class="nav-item"><a class="nav-link" href="/dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/login.html">Login</a></li>
+          <li class="nav-item"><a class="btn btn-sm btn-care-primary px-3" href="/register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4 my-md-5">
+    <div class="section-card p-4 shadow-sm mb-4">
+      <h1 class="h3 fw-bold mb-1">Old-Age Home Directory</h1>
+      <p class="text-secondary small mb-3">
+        Browse care homes and click <strong>View Details</strong> for complete information. Fictional
+        sample records are clearly labeled for college project demonstration.
+      </p>
+
+      <div class="row g-3">
+        <div class="col-md-7">
+          <input
+            type="text"
+            id="searchInput"
+            class="form-control"
+            placeholder="Search old-age home by name or location..."
+          />
+        </div>
+        <div class="col-md-3">
+          <select id="cityFilter" class="form-select">
+            <option value="">All Cities</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button id="resetBtn" class="btn btn-care-outline w-100">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="homesList" class="row g-4">
+      <div class="col-12 text-secondary">Loading old-age homes...</div>
+    </div>
+  </main>
+
+  <footer class="py-3 text-center small">
+    <div class="container">CareConnect • Old-Age Home Directory</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let allHomes = [];
+
+    async function initHomes() {
+      const res = await fetch("/api/public/homes");
+      const data = await res.json();
+      allHomes = data.homes || [];
+
+      const cities = [...new Set(allHomes.map((h) => h.city).filter(Boolean))].sort();
+      const citySelect = document.getElementById("cityFilter");
+      cities.forEach((city) => {
+        const opt = document.createElement("option");
+        opt.value = city;
+        opt.textContent = city;
+        citySelect.appendChild(opt);
+      });
+
+      renderHomes();
+    }
+
+    function renderHomes() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const city = document.getElementById("cityFilter").value;
+
+      const filtered = allHomes.filter((h) => {
+        const matchesSearch =
+          !q ||
+          (h.name && h.name.toLowerCase().includes(q)) ||
+          (h.city && h.city.toLowerCase().includes(q)) ||
+          (h.address && h.address.toLowerCase().includes(q));
+        const matchesCity = !city || h.city === city;
+        return matchesSearch && matchesCity;
+      });
+
+      const container = document.getElementById("homesList");
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="col-12 text-secondary">No matching old-age homes found.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (h) => `
+          <div class="col-md-6 col-lg-4">
+            <div class="card section-card h-100 shadow-2xs">
+              <img src="${h.image || "/images/sample-home-1.svg"}" class="card-img-top home-card-img" alt="${h.name}" />
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                  <h5 class="card-title fw-bold mb-0">${h.name}</h5>
+                  ${h.isSample ? '<span class="badge badge-soft-green">Sample Data</span>' : ""}
+                </div>
+                <p class="small text-secondary mb-2">${h.address}, ${h.city}, ${h.state}</p>
+                <p class="small mb-1"><strong>Residents:</strong> ${h.residentsCount ?? "N/A"}</p>
+                <p class="small mb-2"><strong>Contact:</strong> ${h.contact || "N/A"}</p>
+                <p class="small text-secondary flex-grow-1">${h.description || ""}</p>
+                <a href="/home-details.html?id=${encodeURIComponent(h.id)}" class="btn btn-care-primary btn-sm mt-2">
+                  View Details
+                </a>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderHomes);
+    document.getElementById("cityFilter").addEventListener("change", renderHomes);
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("cityFilter").value = "";
+      renderHomes();
+    });
+
+    initHomes();
+  </script>
+</body>
+</html>
